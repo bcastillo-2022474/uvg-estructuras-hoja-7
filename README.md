@@ -7,10 +7,12 @@ English-Spanish dictionary backed by a Binary Search Tree (BST).
 ## Requirements
 
 - Java 11 or higher
+- Maven 3.6 or higher
 
-Check your version with:
+Check your versions:
 ```bash
 java -version
+mvn -version
 ```
 
 ---
@@ -20,58 +22,55 @@ java -version
 ```
 hoja-7/
 ├── src/
-│   ├── Association.java      # Generic key-value pair used as BST node data
-│   ├── BinaryTree.java       # Generic BST: insert, search, in-order traversal
-│   └── Dictionary.java       # Main program
-├── test/
-│   └── BinaryTreeTest.java   # Unit tests for insert and search
-├── lib/
-│   └── junit-platform-console-standalone-1.10.2.jar
-├── diccionario.txt           # Dictionary: (english, spanish) pairs
-├── texto.txt                 # English text to translate
-└── README.md
+│   ├── main/java/
+│   │   ├── Association.java      # Generic key-value pair used as BST node data
+│   │   ├── BinaryTree.java       # Generic BST: insert, search, in-order traversal
+│   │   └── Dictionary.java       # Main program
+│   └── test/java/
+│       └── BinaryTreeTest.java   # Unit tests for insert and search
+├── diccionario.txt               # Dictionary: (english, spanish) pairs
+├── texto.txt                     # English text to translate
+└── pom.xml
 ```
 
 ---
 
-## Step 1 — Create output directories
-
-Run this once before compiling:
+## Step 1 — Compile
 
 ```bash
-mkdir -p out/src out/test
+mvn compile
 ```
+
+Maven will automatically download JUnit and any other dependencies on the first run.
 
 ---
 
-## Step 2 — Compile
-
-Compile the main classes:
+## Step 2 — Run the tests
 
 ```bash
-javac -d out/src src/Association.java src/BinaryTree.java src/Dictionary.java
+mvn test
 ```
 
-Compile the tests:
-
-```bash
-javac -cp out/src:lib/junit-platform-console-standalone-1.10.2.jar \
-      -d out/test test/BinaryTreeTest.java
-```
+There are 10 tests covering `insert` and `search`. Expected result: all 10 pass, 0 fail.
 
 ---
 
 ## Step 3 — Run the program
 
 ```bash
-java -cp out/src Dictionary diccionario.txt texto.txt
+mvn exec:java -Dexec.mainClass=Dictionary -Dexec.args="diccionario.txt texto.txt"
 ```
 
-You can replace `diccionario.txt` and `texto.txt` with any other files as long as they follow the same format.
+Or compile a jar first and run it directly:
+
+```bash
+mvn package
+java -cp target/hoja7-1.0.jar Dictionary diccionario.txt texto.txt
+```
 
 **What it prints:**
 
-1. **In-order traversal** — every entry in the dictionary, sorted alphabetically by the English word.
+1. **In-order traversal** — every entry in the dictionary sorted alphabetically by the English word.
 2. **Translation** — every word in `texto.txt` translated to Spanish. Words not found in the dictionary are wrapped in asterisks.
 
 **Example output:**
@@ -88,21 +87,9 @@ el mujer *asked* *me* *to* *do* *my* tarea *about* *my* pueblo.
 
 ---
 
-## Step 4 — Run the unit tests
-
-```bash
-java -jar lib/junit-platform-console-standalone-1.10.2.jar \
-     --class-path out/src:out/test \
-     --select-class BinaryTreeTest
-```
-
-There are 10 tests covering `insert` and `search`. Expected result: all 10 pass, 0 fail.
-
----
-
 ## Dictionary file format
 
-One association per line, using this exact format:
+One association per line:
 
 ```
 (english_word, spanish_word)
