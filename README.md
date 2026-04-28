@@ -2,62 +2,93 @@
 
 English-Spanish dictionary backed by a Binary Search Tree (BST).
 
+---
+
+## Requirements
+
+- Java 11 or higher
+
+Check your version with:
+```bash
+java -version
+```
+
+---
+
 ## Project structure
 
 ```
 hoja-7/
 ├── src/
-│   ├── Association.java   # Generic key-value pair; BST node data
-│   ├── BinaryTree.java    # Generic BST (insert, search, in-order)
-│   └── Dictionary.java    # Main program
+│   ├── Association.java      # Generic key-value pair used as BST node data
+│   ├── BinaryTree.java       # Generic BST: insert, search, in-order traversal
+│   └── Dictionary.java       # Main program
 ├── test/
-│   └── BinaryTreeTest.java
+│   └── BinaryTreeTest.java   # Unit tests for insert and search
 ├── lib/
 │   └── junit-platform-console-standalone-1.10.2.jar
-├── diccionario.txt        # Dictionary input (english, spanish) pairs
-└── texto.txt              # English text to translate
+├── diccionario.txt           # Dictionary: (english, spanish) pairs
+├── texto.txt                 # English text to translate
+└── README.md
 ```
 
-## Requirements
+---
 
-- Java 11+
+## Step 1 — Create output directories
 
-## Compile
+Run this once before compiling:
 
 ```bash
 mkdir -p out/src out/test
+```
 
-# Main classes
+---
+
+## Step 2 — Compile
+
+Compile the main classes:
+
+```bash
 javac -d out/src src/Association.java src/BinaryTree.java src/Dictionary.java
+```
 
-# Tests
+Compile the tests:
+
+```bash
 javac -cp out/src:lib/junit-platform-console-standalone-1.10.2.jar \
       -d out/test test/BinaryTreeTest.java
 ```
 
-## Run
+---
+
+## Step 3 — Run the program
 
 ```bash
 java -cp out/src Dictionary diccionario.txt texto.txt
 ```
 
-Output:
-1. **In-order traversal** — all dictionary entries sorted alphabetically by the English word.
-2. **Translation** — each word in `texto.txt` translated to Spanish. Words not found in the dictionary are wrapped in asterisks (e.g. `*asked*`).
+You can replace `diccionario.txt` and `texto.txt` with any other files as long as they follow the same format.
 
-Example:
+**What it prints:**
+
+1. **In-order traversal** — every entry in the dictionary, sorted alphabetically by the English word.
+2. **Translation** — every word in `texto.txt` translated to Spanish. Words not found in the dictionary are wrapped in asterisks.
+
+**Example output:**
 
 ```
 === In-order traversal (sorted by English) ===
-(book, libro) (car, coche) ... (woman, mujer) (yes, sí)
+(book, libro) (car, coche) (cat, gato) ... (woman, mujer) (yes, sí)
 
 === Translation ===
 el mujer *asked* *me* *to* *do* *my* tarea *about* *my* pueblo.
 ```
 
-> Note: lookup is case-insensitive.
+> Lookup is case-insensitive: "The", "THE", and "the" all match the same entry.
 
-## Run unit tests
+---
+
+## Step 4 — Run the unit tests
 
 ```bash
 java -jar lib/junit-platform-console-standalone-1.10.2.jar \
@@ -65,12 +96,21 @@ java -jar lib/junit-platform-console-standalone-1.10.2.jar \
      --select-class BinaryTreeTest
 ```
 
-10 tests covering `insert` and `search` — all should pass.
+There are 10 tests covering `insert` and `search`. Expected result: all 10 pass, 0 fail.
+
+---
 
 ## Dictionary file format
 
-One association per line:
+One association per line, using this exact format:
 
 ```
 (english_word, spanish_word)
+```
+
+Example:
+```
+(house, casa)
+(dog, perro)
+(homework, tarea)
 ```
